@@ -1,4 +1,4 @@
-"""Estimators used in "Three Ways Classical Test Theory Misleads for LLM Judges".
+"""Estimators used in "Three Ways Classical Test Theory Can Mislead About LLM Judges".
 
 Every function takes element-level verdict matrices of shape (n_items, K) with 0/1
 entries, or total scores of shape (n_items,). No dependencies beyond numpy/scipy.
@@ -116,20 +116,40 @@ def livingston_lewis(tot, K, cut, n_grid=None):
     return dc, ca
 
 
-def phi_lambda(P, cut):
-    """Generalisability dependability index for absolute decisions at cut lambda.
+def variance_components(P):
+    """Random-effects p x i variance components from a responses-by-elements matrix.
+    Returns (sigma2_p, sigma2_i, sigma2_pi) with negative estimates floored at zero."""
+    P = np.asarray(P, float)
+    n, K = P.shape
+    gm = P.mean()
+    pm, im = P.mean(axis=1), P.mean(axis=0)
+    ms_p = K * ((pm - gm) ** 2).sum() / (n - 1)
+    ms_i = n * ((im - gm) ** 2).sum() / (K - 1)
+    ms_pi = ((P - pm[:, None] - im[None, :] + gm) ** 2).sum() / ((n - 1) * (K - 1))
+    return max((ms_p - ms_pi) / K, 0.0), max((ms_i - ms_pi) / n, 0.0), ms_pi
 
-    This is a RATIO OF VARIANCE COMPONENTS. It is not a classification probability
-    and must never be compared numerically to one (Section 4 of the paper).
+
+def phi_lambda(P, cut):
+    """Generalisability dependability index for absolute decisions at lambda = cut / K,
+    estimated for a p x I design as in Brennan (2001):
+
+        Phi(lambda) = [s2_p + (X - lambda)^2 - s2(X)] / [s2_p + (X - lambda)^2 - s2(X) + s2_Delta]
+
+    with s2_Delta = (s2_i + s2_pi) / K and s2(X) = s2_p / n + s2_i / K + s2_pi / (n K),
+    the bias correction for the squared distance of the grand mean X from lambda.
+
+    Phi(lambda) is the ratio E_p(mu_p - lambda)^2 / E_p E_I (X_pI - lambda)^2 of mean
+    squared distances from the pass mark for universe and observed scores. It is not a
+    classification probability and must never be compared numerically to one
+    (Section 4 of the paper).
     """
     P = np.asarray(P, float)
     n, K = P.shape
     lam = cut / K
-    X = P.mean(axis=1)
-    grand = P.mean()
-    v_p = max(X.var(ddof=1) - P.var(ddof=1) / K, 0.0)
-    v_e = P.var(ddof=1) / K
-    return float((v_p + (grand - lam) ** 2) / (v_p + (grand - lam) ** 2 + v_e))
+    s2_p, s2_i, s2_pi = variance_components(P)
+    delta = (s2_i + s2_pi) / K
+    d2 = (P.mean() - lam) ** 2 - (s2_p / n + s2_i / K + s2_pi / (n * K))
+    return float((s2_p + d2) / (s2_p + d2 + delta))
 
 
 def classification_accuracy(judge_tot, ref_tot, cut):

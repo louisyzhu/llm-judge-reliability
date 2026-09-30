@@ -1,6 +1,6 @@
-"""Regenerates every figure in "Three Ways Classical Test Theory Misleads for LLM Judges".
+"""Regenerates every figure in "Three Ways Classical Test Theory Can Mislead About LLM Judges".
 
-Usage:  python make_figures.py     # writes figure1.pdf figure2.pdf figure3.pdf figureA1.pdf
+Usage:  python make_figures.py     # writes figure2.pdf figure3.pdf figureA1.pdf
 Requires judge_item_bank.csv, sweep_grid.json, estimators.py and sweeps.py alongside.
 Output is vector PDF with Type-42 embedded fonts.
 """
@@ -122,7 +122,7 @@ def figure2(path="figure2.pdf"):
     a.set_title("(a)  KR-20, both inputs varying", loc="left", fontsize=7.2, color=INK)
     a.add_patch(Rectangle((1.5, 2.5), 1, 1, fill=False, ec=RUST, lw=1.5))
     a.add_patch(Rectangle((2.5, 3.5), 1, 1, fill=False, ec=RUST, lw=1.5))
-    a.text(0.0, -0.30, r"outlined: equal KR-20 at $2\times$ the judge error",
+    a.text(0.0, -0.30, r"outlined: near-equal KR-20 at $2\times$ the judge error",
            transform=a.transAxes, ha="left", va="top", fontsize=5.9, color=RUST)
     cb = fig.colorbar(im, ax=a, fraction=0.040, pad=0.04)
     cb.solids.set_rasterized(False)  # keep the colorbar vector too
@@ -208,7 +208,7 @@ def figure3(path="figure3.pdf", ca=None, phi=None):
 
 
 def figureA1(path="figureA1.pdf", bank="judge_item_bank.csv"):
-    """Bank and judge diagnostics: no ceiling, concentrated error, leniency."""
+    """Bank and judge diagnostics: score distributions, concentrated error, leniency."""
     G, J = load_bank(bank)
     gt, jt = G.sum(1), J.sum(1)
     pe = (J != G).mean(axis=0)
@@ -218,7 +218,7 @@ def figureA1(path="figureA1.pdf", bank="judge_item_bank.csv"):
     q1.hist(jt, bins=bins, histtype="step", lw=1.4, color=BLUE, label="judge", zorder=2)
     q1.set_xlabel(f"total score (of $K={K}$)", fontsize=6.8)
     q1.set_ylabel("items", fontsize=6.8)
-    q1.set_title("(a)  no ceiling mass", loc="left", fontsize=7.2)
+    q1.set_title("(a)  total-score distributions", loc="left", fontsize=7.2)
     q1.legend(frameon=False, fontsize=6.0, handlelength=1.0, loc="upper left")
     q1.grid(axis="y", color="#e8eaed", lw=0.5); q1.set_axisbelow(True); q1.tick_params(labelsize=6)
 
@@ -247,5 +247,8 @@ def figureA1(path="figureA1.pdf", bank="judge_item_bank.csv"):
 
 
 if __name__ == "__main__":
-    figure1(); figure2(); figure3(); figureA1()
-    print("wrote figure1.pdf figure2.pdf figure3.pdf figureA1.pdf")
+    # Figure 1 of the paper is a hand-drawn schematic shipped as figure1.pdf; the
+    # figure1() function above is an earlier draft and is not called, so that
+    # running this script never overwrites the schematic.
+    figure2(); figure3(); figureA1()
+    print("wrote figure2.pdf figure3.pdf figureA1.pdf")
