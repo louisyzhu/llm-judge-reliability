@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Ways Classical Test Theory Can Mislead About LLM Judges</title>
+<meta name="description" content="Correct every mistake an LLM judge made and its reliability score moves from 0.522 to 0.523. The score describes the answers and the judge together and cannot tell them apart. Paper by Louis Yiven Zhu, University of Oxford.">
+<link rel="canonical" href="https://louisyzhu.github.io/llm-judge-reliability/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Three Ways Classical Test Theory Can Mislead About LLM Judges">
+<meta property="og:description" content="Correct every mistake an LLM judge made and its reliability score moves from 0.522 to 0.523. The score describes the answers and the judge together and cannot tell them apart.">
+<meta property="og:url" content="https://louisyzhu.github.io/llm-judge-reliability/">
+<meta property="og:image" content="https://louisyzhu.github.io/llm-judge-reliability/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101418">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <h1 id="title">Three Ways Classical Test Theory Can Mislead About LLM Judges</h1>
+  <p class="who"><a href="https://louisyzhu.github.io/">Louis Yiven Zhu</a>, University of Oxford<br>September 2026</p>
+  <nav aria-label="Paper links">
+    <a href="https://arxiv.org/abs/2609.29709">Paper</a>
+    <a href="https://github.com/louisyzhu/llm-judge-reliability">Code and data</a>
+    <a href="#cite">Cite</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="open" aria-label="Main result">
+  <p class="lead">Claude Haiku 4.5 marked 210 constructed answers against ten-point checklists, and 180 of its replies could be scored. Each tile is one of those 1,800 verdicts, and <b class="red">red</b> marks the 85 mistakes. Correcting them all moves the reliability statistic KR-20 from 0.522 to 0.523. Placing as many at random gives about 0.47 on average.</p>
+
+  <div class="bank">
+    <div class="mosaic">
+      <canvas id="mosaic" role="img" aria-label="1,800 verdicts, 180 answers by ten checklist points, arranged from the fullest answer to the emptiest. 85 verdicts are mistakes, many of them bunched within the same answers."></canvas>
+      <p class="cap"><b>Figure 1.</b> Each column is one answer and each tile one checklist point. The answers run from the fullest to the emptiest, and colour follows how many points an answer contains. A dark tile is a point marked absent. The random placement is one draw, picked because its value equals the average that the paper reports.</p>
+      <p id="tip" class="tip" aria-live="polite">Point at a tile, or tap one, to see the verdict behind it.</p>
+      <button type="button" id="mistake" class="quiet">Show a mistake</button>
+    </div>
+    <div class="reading">
+      <div id="dialA"></div>
+      <p class="dialname">reliability statistic, KR-20</p>
+      <p class="dialname which" id="which">mistakes in the verdicts</p>
+      <div class="switch" role="group" aria-labelledby="which">
+        <button type="button" data-set="judge" aria-pressed="true"><i>85 by the judge</i> <span>0.522</span></button>
+        <button type="button" data-set="gold" aria-pressed="false"><i>None</i> <span>0.523</span></button>
+        <button type="button" data-set="scattered" aria-pressed="false"><i>85 at random</i> <span>0.470</span></button>
+      </div>
+      <p id="bankline" class="line" aria-live="polite">The verdicts as the judge gave them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="h-why">
+  <div class="text">
+    <h2 id="h-why">The score follows the answers</h2>
+    <p>KR-20 comes from classical testing. It asks how far the totals spread beyond what chance alone would produce. When every answer sits at the same level there is little to spread, so even a perfect judge scores near zero. The value describes the answers and the judge together, and nothing in it tells the two apart.</p>
+  </div>
+  <figure>
+    <video id="loop" autoplay muted loop playsinline poster="media/kr20-poster.jpg" width="1920" height="1080" aria-label="Two sets of answers pass through the same judge. Similar answers score 0.01 and varied answers 0.68. The judge becomes perfect, and the similar answers still score 0.00.">
+      <source src="media/kr20-loop.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="quiet play" data-for="loop">Pause</button><button type="button" class="quiet full" data-for="loop">Watch full screen</button>
+    <figcaption><b>Figure 2.</b> Two sets of answers and one judge. The twelve answers in each set are simulated and then adjusted so that their scores match the averages in Table A.4 of the paper.</figcaption>
+  </figure>
+</section>
+
+<section class="bench" aria-labelledby="h-bench">
+  <div class="text">
+    <h2 id="h-bench">A perfect judge can still score zero</h2>
+    <p>KR-20 moves with the answers, with how often the judge errs and with where its errors fall. These controls set the first two. The dial gives the value for a large bank built as in Appendix A.4 of the paper, and the tiles show 24 of its answers.</p>
+  </div>
+  <div class="rig">
+    <div class="part answers">
+      <h3>answers</h3>
+      <canvas id="bars" aria-hidden="true"></canvas>
+      <label for="spread">How much the answers differ</label>
+      <input id="spread" type="range" min="0" max="0.8" step="0.01" value="0.6">
+      <div class="ends"><span>all alike</span><span>very varied</span></div>
+    </div>
+    <div class="part judge">
+      <h3>judge</h3>
+      <div class="ring" id="ring"><span id="right">95%</span><small>right</small></div>
+      <label for="error">How often the judge errs</label>
+      <input id="error" type="range" min="0" max="0.3" step="0.01" value="0.05">
+      <div class="ends"><span>never</span><span>30%</span></div>
+    </div>
+    <div class="part verdicts">
+      <h3>verdicts</h3>
+      <canvas id="tiles" aria-hidden="true"></canvas>
+    </div>
+    <div class="part score">
+      <h3>reliability score</h3>
+      <div id="dialB"></div>
+      <p id="benchline" class="line" aria-live="polite"></p>
+      <button type="button" id="perfect" class="quiet">Make the judge perfect</button>
+    </div>
+  </div>
+</section>
+
+<section class="two" aria-labelledby="h-two">
+  <div class="text">
+    <h2 id="h-two">Two further statistics resemble accuracy</h2>
+    <p>An answer passes when it collects enough points, and an evaluator wants to know how often the judge&rsquo;s pass or fail is right. Two borrowed statistics are easily read as that share. Both of them fall well short of 1 for a marker that never errs.</p>
+    <fieldset class="cut">
+      <legend>Points needed to pass</legend>
+      <label><input type="radio" name="cut" value="4"><span>4</span></label>
+      <label><input type="radio" name="cut" value="5" checked><span>5</span></label>
+      <label><input type="radio" name="cut" value="6"><span>6</span></label>
+      <label><input type="radio" name="cut" value="7"><span>7</span></label>
+    </fieldset>
+  </div>
+  <table class="meters">
+    <caption class="sr">Three statistics for the judge and for an error-free marker at the chosen pass mark</caption>
+    <thead><tr><td></td><th scope="col">This judge</th><th scope="col">An error-free marker</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">How often the decision is right</th><td id="m-acc-j"></td><td id="m-acc-g"></td></tr>
+      <tr><th scope="row">Dependability index, &Phi;(&lambda;)<small>A ratio of squared distances from the pass mark.</small></th><td id="m-phi-j"></td><td id="m-phi-g"></td></tr>
+      <tr><th scope="row">Livingston&ndash;Lewis accuracy<small>Asks whether a result would survive other checklist points.</small></th><td id="m-ll-j"></td><td id="m-ll-g"></td></tr>
+    </tbody>
+  </table>
+  <p id="cutline" class="line wide" aria-live="polite"></p>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <div class="text">
+    <h2 id="h-ask">Which evidence answers which question</h2>
+    <p>Questions about the judge need gold labels or varied wordings. Label-free statistics answer questions about the answers and the checklist.</p>
+  </div>
+  <div class="finder">
+    <div class="qs" role="tablist" aria-label="What do you want to know?" aria-orientation="vertical">
+      <button role="tab" id="q0" aria-controls="ans" aria-selected="true">How often does the judge&rsquo;s pass or fail match the truth?</button>
+      <button role="tab" id="q1" aria-controls="ans" aria-selected="false" tabindex="-1">Where does the judge err, and in which direction?</button>
+      <button role="tab" id="q2" aria-controls="ans" aria-selected="false" tabindex="-1">Do its decisions depend on how the instruction is worded?</button>
+      <button role="tab" id="q3" aria-controls="ans" aria-selected="false" tabindex="-1">Do the checklist points rank answers consistently?</button>
+      <button role="tab" id="q4" aria-controls="ans" aria-selected="false" tabindex="-1">Would a result survive another sample of checklist points?</button>
+    </div>
+    <div class="ans" id="ans" role="tabpanel" aria-labelledby="q0" tabindex="0"></div>
+  </div>
+  <div class="report">
+    <h3>What to report</h3>
+    <p>The bracketed values come from this study. Replace them with your own.</p>
+    <pre id="lines" tabindex="0">Bank. Reliability is computed over K = [10] binary checklist elements on [180] responses from [13] question clusters. The SD of gold totals is [2.16] and the mean inter-element correlation is [0.098].
+Gold comparison. KR-20 is [0.522] on judge verdicts and [0.523] on gold verdicts.
+Dependability. &Phi;(&lambda; = [0.5]) is [0.600] on judge verdicts and [0.543] on gold verdicts. It is a ratio of squared distances from the pass mark and is not comparable with classification accuracy.
+Judge error. Against gold, the judge accepts [10.4]% of absent elements (95% cluster interval [5.5] to [15.5]%) and rejects [0.1]% of present ones ([0.0] to [0.3]%).</pre>
+    <button type="button" class="quiet copy" data-copy="lines">Copy the four lines</button>
+  </div>
+</section>
+
+<section class="end" id="cite" aria-labelledby="h-cite">
+  <div class="text">
+    <h2 id="h-cite">Paper, code and citation</h2>
+    <p>The results rest on one judge, Claude Haiku 4.5, and on 180 scored answers to 13 questions, so every interval in the paper is wide. If all 30 replies that could not be scored counted as errors, the error rate would rise from 4.7% to 18.3%. The released code recomputes each number measured on these answers exactly.</p>
+    <p class="links"><a href="https://arxiv.org/abs/2609.29709">Paper on arXiv</a> <a href="https://arxiv.org/pdf/2609.29709">PDF</a> <a href="https://github.com/louisyzhu/llm-judge-reliability">Code and data on GitHub</a></p>
+  </div>
+  <div>
+    <pre id="bib" tabindex="0">@misc{zhu2026threeways,
+  title = {Three Ways Classical Test Theory Can Mislead About {LLM} Judges},
+  author = {Zhu, Louis Yiven},
+  year = {2026},
+  eprint = {2609.29709},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG}
+}</pre>
+    <button type="button" class="quiet copy" data-copy="bib">Copy BibTeX</button>
+  </div>
+</section>
+</main>
+<noscript><p class="nojs">The live parts of this page need JavaScript. The animation and the paper carry the same argument without it.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
