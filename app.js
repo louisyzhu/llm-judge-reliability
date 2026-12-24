@@ -217,7 +217,7 @@ const ANSWERS = [
   ['Accuracy against gold, with intervals clustered on question', 'Gold labels', 'The dependability index or Livingston\u2013Lewis accuracy'],
   ['False-accept and false-reject rates for each checklist line', 'Gold labels', 'One reliability coefficient for the whole rubric'],
   ['Phrasing variance components, from a study that varies the wording', 'Several wordings of the instruction', 'Agreement across repeated runs of a single prompt'],
-  ['KR-20', 'Neither labels nor wordings', 'KR-20 read as a property of the judge'],
+  ['<span class="nb">KR-20</span>', 'Neither labels nor wordings', '<span class="nb">KR-20</span> read as a property of the judge'],
   ['Livingston\u2013Lewis consistency and accuracy', 'Neither labels nor wordings', 'Accuracy against gold, which holds the checklist fixed'],
 ];
 const tabs = $$('.qs button');

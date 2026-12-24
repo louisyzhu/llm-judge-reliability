@@ -155,3 +155,5 @@ pre{font:400 16px/1.6 Inter,sans-serif;white-space:pre-wrap;background:var(--slo
   .top{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nb{white-space:nowrap}
+p,li,dd,figcaption,caption{text-wrap:pretty}
