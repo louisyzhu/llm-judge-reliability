@@ -4,78 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three Ways Classical Test Theory Can Mislead About LLM Judges</title>
-<meta name="description" content="Three statistics borrowed from classical testing do not isolate how accurate an LLM judge is, even though each is easy to read that way.">
-<meta property="og:title" content="Three Ways Classical Test Theory Can Mislead About LLM Judges">
-<meta property="og:description" content="Three statistics borrowed from classical testing do not isolate how accurate an LLM judge is, even though each is easy to read that way.">
-<meta property="og:image" content="https://louisyzhu.github.io/llm-judge-reliability/media/loop.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://louisyzhu.github.io/papers/llm-judges/">
+<meta http-equiv="refresh" content="0; url=https://louisyzhu.github.io/papers/llm-judges/">
+<script>location.replace('https://louisyzhu.github.io/papers/llm-judges/' + location.hash)</script>
 </head>
-<body>
-
-<h1>Three Ways Classical Test Theory Can Mislead About LLM Judges</h1>
-<p class="by"><a href="https://louisyzhu.github.io/">Louis Yiven Zhu</a><br>University of Oxford</p>
-<p class="links"><a href="https://arxiv.org/abs/2609.29709">arXiv</a> <a href="https://arxiv.org/pdf/2609.29709">PDF</a> <a href="https://github.com/louisyzhu/llm-judge-reliability">Code and data</a> <a href="#bibtex">BibTeX</a></p>
-
-<figure>
-<video id="film" autoplay muted loop playsinline controls poster="media/loop.jpg" data-tall="media/loop-tall.jpg" aria-label="Two sets of answers pass through the same judge. Similar answers score 0.01 and varied answers 0.68. The judge then becomes perfect, and the similar answers still score 0.00.">
-<source src="media/loop-tall.mp4" media="(max-width:600px)" type="video/mp4">
-<source src="media/loop.mp4" type="video/mp4">
-</video>
-<figcaption><b>Figure 1.</b> How the reliability statistic KR-20 is computed, for two sets of answers marked by the same judge. Similar answers score near zero even when every verdict is right. The sets are simulated and adjusted to match the averages in Table A.4 of the paper.</figcaption>
-</figure>
-
-<p>Language models now mark other models&rsquo; answers against checklists, and evaluators borrow statistics from classical test theory to say how reliable the marking is. We test three of these statistics on 180 answers marked by Claude Haiku 4.5, for which we know the right verdicts.</p>
-<p>None of the three isolates the accuracy of the judge. <span class="nb">KR-20</span> describes the answers and the judge together. The other two, the dependability index and Livingston&ndash;Lewis accuracy, fall well short of 1 for a marker that never errs.</p>
-
-<h2>KR-20 follows the answers</h2>
-<p>The judge made 85 mistakes in 1,800 verdicts. Correcting them all moves <span class="nb">KR-20</span> from 0.522 to 0.523. Placing mistakes at random at the same rate gives 0.470 on average. The value therefore depends on how much the answers differ and on where the mistakes fall, as well as on how many there are.</p>
-
-<h2>A perfect marker for comparison</h2>
-<p>A statistic that measured the accuracy of the judge would rate an error-free marker highest. We computed each one for such a marker on the same answers, and two of the three rate it below the judge.</p>
-<table>
-<caption><b>Table 1.</b> The judge and an error-free marker on the same 180 answers, with a pass mark of five points out of ten. Only the first row needs the right verdicts.</caption>
-<thead><tr><th scope="col">Statistic</th><th scope="col">Judge</th><th scope="col">Error-free marker</th></tr></thead>
-<tbody>
-<tr><th scope="row">Correct pass or fail decisions</th><td>0.928</td><td>1.000</td></tr>
-<tr><th scope="row">KR-20</th><td>0.522</td><td>0.523</td></tr>
-<tr><th scope="row">Dependability index, &Phi;(&lambda;)</th><td>0.600</td><td>0.543</td></tr>
-<tr><th scope="row">Livingston&ndash;Lewis accuracy</th><td>0.812</td><td>0.781</td></tr>
-</tbody>
-</table>
-
-<h2>What to report</h2>
-<p>Questions about the judge need gold labels or varied wordings. The other statistics answer questions about the answers and the checklist.</p>
-<table class="words">
-<caption><b>Table 2.</b> The evidence that answers each question about a judge or a checklist.</caption>
-<thead><tr><th scope="col">Question</th><th scope="col">Report</th><th scope="col">Needs</th></tr></thead>
-<tbody>
-<tr><td>How often is the pass or fail decision right?</td><td>Accuracy, with intervals clustered by question</td><td>Gold labels</td></tr>
-<tr><td>Where does the judge err?</td><td>False accepts and false rejects for each checklist line</td><td>Gold labels</td></tr>
-<tr><td>Does the wording of the instruction matter?</td><td>Variance across wordings</td><td>Several wordings</td></tr>
-<tr><td>Do the checklist points rank answers consistently?</td><td>KR-20</td><td>One marking</td></tr>
-<tr><td>Would a result survive other checklist points?</td><td>Livingston&ndash;Lewis consistency and accuracy</td><td>One marking</td></tr>
-</tbody>
-</table>
-
-<h2>Limitations</h2>
-<p>The results rest on one judge and on answers to 13 questions, so the intervals in the paper are wide. The judge replied to 210 answers and 30 of its replies could not be scored. If all of those counted as mistakes, its error rate would rise from 4.7% to 18.3%.</p>
-
-<h2 id="bibtex">BibTeX</h2>
-<pre tabindex="0">@misc{zhu2026threeways,
-  title  = {Three Ways Classical Test Theory Can Mislead About {LLM} Judges},
-  author = {Zhu, Louis Yiven},
-  year   = {2026},
-  eprint = {2609.29709},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG}
-}</pre>
-
-<p class="data">The released code recomputes each number measured on these answers.</p>
-
-<script>
-var f = document.getElementById('film');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { f.autoplay = false; f.pause(); }
-if (f.dataset.tall && matchMedia('(max-width:600px)').matches) f.poster = f.dataset.tall;
-</script>
-</body>
+<body><p>This page has moved to <a href="https://louisyzhu.github.io/papers/llm-judges/">https://louisyzhu.github.io/papers/llm-judges/</a>.</p></body>
 </html>
