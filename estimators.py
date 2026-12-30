@@ -94,18 +94,19 @@ def livingston_lewis(tot, K, cut, n_grid=None):
     """Livingston-Lewis decision consistency and classification accuracy at `cut`.
 
     IMPORTANT: the accuracy returned is indexed to the examinee's OWN true score on
-    this instrument, not to any external criterion. See Section 4 of the paper.
+    this instrument, not to any external criterion. See Section 5.3 of the paper.
     Returns (decision_consistency, classification_accuracy).
     """
     tot = np.asarray(tot, float)
     a, b = bb_mle(tot, K)
     xs = np.arange(K + 1)
     prior = bb_pmf(a, b, K)
-    # true proportion grid; P(observed x | true p) is binomial
-    grid = np.linspace(1e-4, 1 - 1e-4, n_grid or 400)
+    # true proportions in equal cells, with the pass mark on a cell edge;
+    # P(observed x | true p) is binomial
+    edges = np.linspace(0, 1, (n_grid or 40 * K) + 1)
+    grid = (edges[1:] + edges[:-1]) / 2
     from scipy.stats import beta as beta_dist
-    w = beta_dist.pdf(grid, a, b)
-    w = w / w.sum()
+    w = np.diff(beta_dist.cdf(edges, a, b))   # exact mass per cell, also when the density is unbounded at 0 or 1
     L = binom.pmf(xs[:, None], K, grid[None, :])          # (K+1, n_grid)
     pass_obs = (xs >= cut).astype(float)
     p_pass_given_true = (L * pass_obs[:, None]).sum(axis=0)   # (n_grid,)
@@ -141,7 +142,7 @@ def phi_lambda(P, cut):
     Phi(lambda) is the ratio E_p(mu_p - lambda)^2 / E_p E_I (X_pI - lambda)^2 of mean
     squared distances from the pass mark for universe and observed scores. It is not a
     classification probability and must never be compared numerically to one
-    (Section 4 of the paper).
+    (Section 5.2 of the paper).
     """
     P = np.asarray(P, float)
     n, K = P.shape

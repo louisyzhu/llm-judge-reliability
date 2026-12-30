@@ -83,7 +83,7 @@ def main():
     out["per_element_error_ci"] = ci(b_err)
     out["element1_error_ci"] = ci(b_e1)
 
-    # Section 3: KR-20 on judge and gold
+    # KR-20 on judge and gold (Section 5.1)
     out["kr20_judge"] = float(kr20(J))
     out["kr20_gold"] = float(kr20(G))
     out["kr20_diff"] = out["kr20_judge"] - out["kr20_gold"]
@@ -105,7 +105,7 @@ def main():
     out["bb_gold"] = dict(alpha=ag, beta=bg, chi2=chi2g, df=dfg, p=pg,
                           implied_reliability=implied_reliability(ag, bg))
 
-    # Section 4: accuracy against gold, Phi(lambda), Livingston-Lewis on judge and gold totals
+    # Sections 5.2 and 5.3: accuracy against gold, Phi(lambda), Livingston-Lewis on judge and gold totals
     per_cut = {}
     for c in CUTS:
         dc_j, ll_j = livingston_lewis(jt, K, c)
@@ -130,7 +130,7 @@ def main():
         b = cluster_bootstrap(lambda i, c=c: float(np.mean((jt[i] >= c) == (gt[i] >= c))), cl)
         per_cut[c]["accuracy_ci"] = ci(b)
 
-    # structure of the judge's errors (Sections 2 and 3, Appendix A.2)
+    # structure of the judge's errors (Section 3, Appendix A.2)
     counts = E.sum(axis=1).astype(float)
     exp_mean = (G == 0) * out["false_accept_rate"] + (G == 1) * out["false_reject_rate"]
     exp_var = float((exp_mean * (1 - exp_mean)).sum(axis=1).mean() + exp_mean.sum(axis=1).var(ddof=1))
@@ -178,7 +178,23 @@ def main():
     pe = np.where(G == 0, fa_line, fr_line)
     out["error_count_variance_line_rates"] = float((pe * (1 - pe)).sum(axis=1).mean() + pe.sum(axis=1).var(ddof=1))
 
-    # how much the bank's surface reveals (Section 2)
+    # independence at each question's own rates
+    fa_q = np.zeros_like(G); fr_q = np.zeros_like(G)
+    for q in np.unique(cl):
+        m = cl == q
+        g, x = G[m], J[m]
+        fa_q[m] = x[g == 0].mean() if (g == 0).any() else 0.0
+        fr_q[m] = 1 - x[g == 1].mean() if (g == 1).any() else 0.0
+    rng = np.random.default_rng(0)
+    sims_q = []
+    for _ in range(2000):
+        u = rng.random(G.shape)
+        sims_q.append(kr20(np.where(G == 0, (u < fa_q).astype(float), (u >= fr_q).astype(float))))
+    sims_q = np.array(sims_q)
+    out["kr20_independent_question_rates"] = dict(mean=float(sims_q.mean()), sd=float(sims_q.std(ddof=1)),
+                                                  share_at_or_above_observed=float((sims_q >= out["kr20_judge"]).mean()))
+
+    # how much the bank's surface reveals (Appendix A.2)
     n_sent = d["answer"].apply(lambda t: len([x for x in re.split(r"(?<=[.!?])\s+", t) if x.strip()]))
     out["r_sentence_count_gold"] = float(np.corrcoef(n_sent, gt_all)[0, 1])
     out["r_char_count_gold"] = float(np.corrcoef(d["answer"].str.len(), gt_all)[0, 1])
@@ -212,6 +228,9 @@ def main():
     print(f"KR-20 under independent errors at each line's own rates: mean {kl['mean']:.3f} sd {kl['sd']:.3f}, "
           f"share at or above observed {kl['share_at_or_above_observed']:.3f}; error-count variance expected "
           f"{out['error_count_variance_line_rates']:.3f}")
+    kq = out["kr20_independent_question_rates"]
+    print(f"KR-20 under independent errors at each question's own rates: mean {kq['mean']:.3f} sd {kq['sd']:.3f}, "
+          f"share at or above observed {kq['share_at_or_above_observed']:.3f}")
     print(f"r(sentence count, gold) {out['r_sentence_count_gold']:.3f}; r(characters, gold) {out['r_char_count_gold']:.3f}")
     with open("bank_stats.json", "w") as f:
         json.dump(out, f, indent=1)

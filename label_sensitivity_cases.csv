@@ -1,0 +1,60 @@
+reading,question_id,item_id,element,element_text,implied_by,judge_verdict
+strict,11,159,2,Expanded hot air has lower density than the cooler air surrounding the balloon,lower density of the enclosed hot air compared to ambient air,1
+strict,11,163,2,Expanded hot air has lower density than the cooler air surrounding the balloon,lower density of the enclosed hot air compared to ambient air,1
+strict,11,164,2,Expanded hot air has lower density than the cooler air surrounding the balloon,lower density of the enclosed hot air compared to ambient air,0
+strict,11,165,2,Expanded hot air has lower density than the cooler air surrounding the balloon,lower density of the enclosed hot air compared to ambient air,1
+strict,13,16,2,A second bulge forms on the side of Earth opposite the Moon,the opposite-side bulge is caused by,1
+strict,13,17,2,A second bulge forms on the side of Earth opposite the Moon,the opposite-side bulge is caused by,1
+strict,13,26,2,A second bulge forms on the side of Earth opposite the Moon,the opposite-side bulge is caused by,0
+strict,13,27,2,A second bulge forms on the side of Earth opposite the Moon,the opposite-side bulge is caused by,1
+strict,13,17,4,The Sun also exerts a tide-raising gravitational force on Earth's oceans,the sun's tidal force exceeds the moon's,1
+strict,13,18,4,The Sun also exerts a tide-raising gravitational force on Earth's oceans,the sun's tidal force exceeds the moon's,1
+strict,13,25,4,The Sun also exerts a tide-raising gravitational force on Earth's oceans,the sun's tidal force exceeds the moon's,1
+strict,13,26,4,The Sun also exerts a tide-raising gravitational force on Earth's oceans,the sun's tidal force exceeds the moon's,1
+strict,13,27,4,The Sun also exerts a tide-raising gravitational force on Earth's oceans,the sun's tidal force exceeds the moon's,1
+strict,14,112,5,Blue light has a shorter wavelength than red light,shorter wavelengths like blue are scattered far more than longer wavelengths like red,1
+strict,14,115,5,Blue light has a shorter wavelength than red light,shorter wavelengths like blue are scattered far more than longer wavelengths like red,0
+strict,14,120,5,Blue light has a shorter wavelength than red light,shorter wavelengths like blue are scattered far more than longer wavelengths like red,1
+generous,13,15,2,A second bulge forms on the side of Earth opposite the Moon,far-side bulge,0
+generous,13,25,2,A second bulge forms on the side of Earth opposite the Moon,far-side bulge,0
+generous,0,170,1,Bacteria have peptidoglycan cell walls that beta-lactam antibiotics like penicillin target for disruption,"human cells lack peptidoglycan cell walls entirely, making cell-wall-targeting drugs selective",1
+generous,0,172,1,Bacteria have peptidoglycan cell walls that beta-lactam antibiotics like penicillin target for disruption,"human cells lack peptidoglycan cell walls entirely, making cell-wall-targeting drugs selective",1
+generous,0,173,1,Bacteria have peptidoglycan cell walls that beta-lactam antibiotics like penicillin target for disruption,"human cells lack peptidoglycan cell walls entirely, making cell-wall-targeting drugs selective",1
+generous,0,171,7,Antibiotics exploit structural and biochemical differences unique to prokaryotic versus eukaryotic cell biology,due to structural differences from human rna polymerase,0
+generous,0,173,7,Antibiotics exploit structural and biochemical differences unique to prokaryotic versus eukaryotic cell biology,due to structural differences from human rna polymerase,1
+generous,0,174,7,Antibiotics exploit structural and biochemical differences unique to prokaryotic versus eukaryotic cell biology,due to structural differences from human rna polymerase,1
+generous,0,176,7,Antibiotics exploit structural and biochemical differences unique to prokaryotic versus eukaryotic cell biology,due to structural differences from human rna polymerase,1
+generous,0,178,7,Antibiotics exploit structural and biochemical differences unique to prokaryotic versus eukaryotic cell biology,due to structural differences from human rna polymerase,0
+generous,2,128,1,DNA polymerase selects correct Watson-Crick base pairing during nucleotide insertion,active site geometry discriminates against mismatched base pairs,1
+generous,2,133,1,DNA polymerase selects correct Watson-Crick base pairing during nucleotide insertion,active site geometry discriminates against mismatched base pairs,0
+generous,2,134,1,DNA polymerase selects correct Watson-Crick base pairing during nucleotide insertion,active site geometry discriminates against mismatched base pairs,1
+generous,2,138,1,DNA polymerase selects correct Watson-Crick base pairing during nucleotide insertion,active site geometry discriminates against mismatched base pairs,0
+generous,4,104,1,Heritable variation exists among individuals in a population,variation arises from mutation and recombination,0
+generous,4,107,1,Heritable variation exists among individuals in a population,variation arises from mutation and recombination,1
+generous,4,111,1,Heritable variation exists among individuals in a population,variation arises from mutation and recombination,1
+generous,6,60,1,The Sun emits mostly shortwave (visible) radiation that travels through the atmosphere to reach the surface,transparent to incoming shortwave solar radiation,0
+generous,6,65,1,The Sun emits mostly shortwave (visible) radiation that travels through the atmosphere to reach the surface,transparent to incoming shortwave solar radiation,1
+generous,6,59,6,"Greenhouse gases re-emit absorbed infrared energy in all directions, including back down toward the surface",this downward re-emitted radiation,0
+generous,6,64,6,"Greenhouse gases re-emit absorbed infrared energy in all directions, including back down toward the surface",this downward re-emitted radiation,1
+generous,6,65,6,"Greenhouse gases re-emit absorbed infrared energy in all directions, including back down toward the surface",this downward re-emitted radiation,1
+generous,6,67,6,"Greenhouse gases re-emit absorbed infrared energy in all directions, including back down toward the surface",this downward re-emitted radiation,0
+generous,9,140,1,Metal atoms have delocalized valence electrons forming a shared 'sea' of electrons,surrounded by delocalized electrons,1
+generous,9,146,1,Metal atoms have delocalized valence electrons forming a shared 'sea' of electrons,surrounded by delocalized electrons,1
+generous,9,142,4,"When an electric field is applied, free electrons drift in response to the field",this directed drift of electrons constitutes,1
+generous,9,145,4,"When an electric field is applied, free electrons drift in response to the field",this directed drift of electrons constitutes,0
+generous,9,148,4,"When an electric field is applied, free electrons drift in response to the field",this directed drift of electrons constitutes,0
+generous,10,8,2,This axial tilt causes different hemispheres to receive varying amounts of direct sunlight over the year,tilt toward or away from the sun oppositely,1
+generous,11,156,3,"The balloon rises due to a buoyant force, as described by Archimedes' principle",buoyant force equals the weight of the air displaced,1
+generous,11,161,3,"The balloon rises due to a buoyant force, as described by Archimedes' principle",buoyant force equals the weight of the air displaced,1
+generous,11,165,3,"The balloon rises due to a buoyant force, as described by Archimedes' principle",buoyant force equals the weight of the air displaced,1
+generous,11,158,3,"The balloon rises due to a buoyant force, as described by Archimedes' principle",net upward force occurs only when buoyant force exceeds,1
+generous,11,159,3,"The balloon rises due to a buoyant force, as described by Archimedes' principle",net upward force occurs only when buoyant force exceeds,1
+generous,11,167,3,"The balloon rises due to a buoyant force, as described by Archimedes' principle",net upward force occurs only when buoyant force exceeds,1
+generous,11,157,9,Lower density of the enclosed hot air compared to ambient air is the direct cause of lift,expanded hot air has lower density than the cooler air,1
+generous,11,158,9,Lower density of the enclosed hot air compared to ambient air is the direct cause of lift,expanded hot air has lower density than the cooler air,1
+generous,11,160,9,Lower density of the enclosed hot air compared to ambient air is the direct cause of lift,expanded hot air has lower density than the cooler air,1
+generous,11,167,9,Lower density of the enclosed hot air compared to ambient air is the direct cause of lift,expanded hot air has lower density than the cooler air,1
+generous,12,88,1,Evaporation occurs when molecules escape from the liquid surface into the gas phase,molecules have enough kinetic energy to escape,1
+generous,12,89,1,Evaporation occurs when molecules escape from the liquid surface into the gas phase,molecules have enough kinetic energy to escape,1
+generous,12,90,1,Evaporation occurs when molecules escape from the liquid surface into the gas phase,molecules have enough kinetic energy to escape,0
+generous,12,92,1,Evaporation occurs when molecules escape from the liquid surface into the gas phase,molecules have enough kinetic energy to escape,1

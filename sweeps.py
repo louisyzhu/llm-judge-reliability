@@ -11,7 +11,7 @@ from estimators import kr20, livingston_lewis, classification_accuracy, phi_lamb
 
 K = 10
 N_ITEMS = 210
-MEASURED_ERROR = 0.0472          # per-element judge error, measured (Section 2)
+MEASURED_ERROR = 0.0472          # per-element judge error, measured (Section 3)
 MEASURED_FA = 0.104              # judge accepts an absent element (Appendix A.2)
 MEASURED_FR = 0.001              # judge rejects a present element (Appendix A.2)
 BANK_SPREADS = [0.0, 0.2, 0.4, 0.6, 0.8]
@@ -31,7 +31,7 @@ def simulate_bank(spread, err, n=N_ITEMS, K=K, rng=None):
 
 
 def two_way_sweep(reps=60, seed=11):
-    """Grid of KR-20 over bank spread x judge error (Table A.4 and A.5 of the paper)."""
+    """Grid of KR-20 over bank spread x judge error (Tables A.5 and A.6 of the paper)."""
     rng = np.random.default_rng(seed)
     mean = np.zeros((len(BANK_SPREADS), len(JUDGE_ERRORS)))
     sd = np.zeros_like(mean)
@@ -70,7 +70,7 @@ def simulate_bank_one_directional(spread, fa, fr, n=N_ITEMS, K=K, rng=None):
 
 
 def one_directional_sweep(reps=60, seed=17):
-    """Robustness of Section 3 to the direction of judge error.
+    """Robustness of Section 5.1 to the direction of judge error.
     Bank axis: false-accept and false-reject rates fixed at the measured values.
     Judge axis: widest bank, lenient-only error with per-element rate e, which
     at a mean presence rate of 0.5 means a false-accept rate of 2e."""
